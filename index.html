@@ -718,6 +718,7 @@
                         <div class="separator"></div>
                         <div class="col col-xs-12">
                             <p class="copyright">Copyright &copy; Itihasa Sankalan Samiti (Bharateeya) Telangana. All rights reserved.</p>
+                            Visitors: <span id="hits">…</span>
                             <!-- <div class="short-links">
                                 <ul>
                                     <li><a href="#">Privacy</a></li>
@@ -748,5 +749,20 @@
 
     <!-- Custom script for this template -->
     <script src="assets/js/script.js"></script>
+
+
+    <!--for user hit counter -->
+    <script data-goatcounter="https://issbt.goatcounter.com/count" async src="ithsss_assets/js/count.js"></script>
+
+
+    <script>
+    var r = new XMLHttpRequest();
+    r.addEventListener('load', function () {
+        document.getElementById('hits').innerText = JSON.parse(this.responseText).count;
+    });
+    r.open('GET', 'https://issbt.goatcounter.com/counter/TOTAL.json');
+    r.send();
+    </script>
+
 </body>
 </html>
