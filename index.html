@@ -718,7 +718,9 @@
                         <div class="separator"></div>
                         <div class="col col-xs-12">
                             <p class="copyright">Copyright &copy; Itihasa Sankalan Samiti (Bharateeya) Telangana. All rights reserved.</p>
-                            Visitors: <span id="hits">…</span>
+                            <div class="visitor-counter">
+                                Visitors: <span id="hits">Loading...</span>
+                            </div>
                             <!-- <div class="short-links">
                                 <ul>
                                     <li><a href="#">Privacy</a></li>
@@ -752,17 +754,38 @@
 
 
     <!--for user hit counter -->
-    <script data-goatcounter="https://issbt.goatcounter.com/count" async src="ithsss_assets/js/count.js"></script>
+    <script data-goatcounter="https://issbt.goatcounter.com/count" 
+        data-goatcounter-settings='{"allow_frame": true}'
+        async src="ithsss_assets/js/count.js"></script>
 
 
-    <script>
-    var r = new XMLHttpRequest();
-    r.addEventListener('load', function () {
-        document.getElementById('hits').innerText = JSON.parse(this.responseText).count;
-    });
-    r.open('GET', 'https://issbt.goatcounter.com/counter/TOTAL.json');
-    r.send();
+    <!-- GoatCounter Analytics -->
+    <script
+        data-goatcounter="https://issbt.goatcounter.com/count"
+        data-goatcounter-settings='{"allow_frame": true}'
+        async
+        src="https://gc.zgo.at/count.js">
     </script>
 
+    <!-- Display Total Visitor Count -->
+    <script>
+    (function () {
+        const timer = setInterval(function () {
+
+            if (window.goatcounter &&
+                window.goatcounter.visit_count) {
+
+                clearInterval(timer);
+
+                window.goatcounter.visit_count({
+                    append: '#hits',
+                    path: 'TOTAL',
+                    no_branding: true
+                });
+            }
+
+        }, 100);
+    })();
+    </script>
 </body>
 </html>
